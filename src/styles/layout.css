@@ -1,0 +1,433 @@
+/* Full-bleed 3D Viewport */
+.viewport {
+  position: absolute;
+  inset: 0;
+  z-index: var(--z-canvas);
+  overflow: hidden;
+}
+
+.dimension-overlay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: var(--z-overlay);
+  pointer-events: none;
+}
+
+/* Top floating header HUD */
+.top-bar {
+  position: absolute;
+  top: calc(14px + var(--safe-top));
+  left: calc(14px + var(--safe-left));
+  right: calc(14px + var(--safe-right));
+  z-index: var(--z-hud);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  pointer-events: none;
+}
+
+.top-bar > * {
+  pointer-events: auto;
+}
+
+.brand-pill {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 14px 8px 10px;
+  border-radius: var(--radius-pill);
+  background: var(--surface-glass);
+  backdrop-filter: var(--blur-glass);
+  -webkit-backdrop-filter: var(--blur-glass);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-pill);
+  max-width: min(320px, 60vw);
+}
+
+.brand-mark {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: var(--ink-primary);
+  color: #f8f5ef;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.brand-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.brand-title {
+  margin: 0;
+  font-size: 13.5px;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  line-height: 1.1;
+  white-space: nowrap;
+}
+
+.brand-sub {
+  font-size: 10.5px;
+  color: var(--ink-secondary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Camera bar (top center on desktop/tablet, compact strip on phone) */
+.camera-bar {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 4px;
+  border-radius: var(--radius-pill);
+  background: var(--surface-glass);
+  backdrop-filter: var(--blur-glass);
+  -webkit-backdrop-filter: var(--blur-glass);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-pill);
+}
+
+.top-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.icon-group {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 4px;
+  border-radius: var(--radius-pill);
+  background: var(--surface-glass);
+  backdrop-filter: var(--blur-glass);
+  -webkit-backdrop-filter: var(--blur-glass);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-pill);
+}
+
+/* Compact specs HUD pill (stacked cleanly beneath mood strip on desktop so AI dock has clear bottom center) */
+.specs-badge {
+  position: absolute;
+  top: calc(118px + var(--safe-top));
+  left: calc(14px + var(--safe-left));
+  z-index: var(--z-hud);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  border-radius: var(--radius-pill);
+  background: var(--surface-glass);
+  backdrop-filter: var(--blur-glass);
+  -webkit-backdrop-filter: var(--blur-glass);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-pill);
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  color: var(--ink-secondary);
+  pointer-events: auto;
+}
+
+.specs-badge strong {
+  color: var(--ink-primary);
+  font-weight: 500;
+}
+
+.specs-dot {
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: var(--ink-tertiary);
+}
+
+/* Floating AI Prompt Dock (bottom center on desktop/tablet) */
+.ai-dock {
+  position: absolute;
+  bottom: calc(16px + var(--safe-bottom));
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: var(--z-hud);
+  width: min(520px, calc(100vw - var(--inspector-w) - 56px));
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  pointer-events: none;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), width 0.28s ease;
+}
+
+.inspector-open .ai-dock {
+  transform: translateX(calc(-50% - var(--inspector-w) * 0.5));
+}
+
+.ai-dock > * {
+  pointer-events: auto;
+}
+
+/* Desktop / iPad Side Inspector Rail */
+.inspector {
+  position: absolute;
+  top: calc(70px + var(--safe-top));
+  right: calc(14px + var(--safe-right));
+  bottom: calc(16px + var(--safe-bottom));
+  width: var(--inspector-w);
+  z-index: var(--z-sheet);
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--radius-lg);
+  background: var(--surface-glass-strong);
+  backdrop-filter: var(--blur-glass);
+  -webkit-backdrop-filter: var(--blur-glass);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-panel);
+  overflow: hidden;
+  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease;
+}
+
+.inspector.is-collapsed {
+  transform: translateX(calc(100% + 26px));
+  opacity: 0;
+  pointer-events: none;
+}
+
+.sheet-handle-bar {
+  display: none;
+}
+
+.inspector-tabs {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  align-items: center;
+  gap: 2px;
+  padding: 6px 6px 5px;
+  border-bottom: 1px solid var(--border-subtle);
+  flex-shrink: 0;
+}
+
+.inspector-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Lighting quick toggle pill (top-left below brand pill on desktop so bottom stays airy) */
+.mood-strip {
+  position: absolute;
+  top: calc(68px + var(--safe-top));
+  left: calc(14px + var(--safe-left));
+  z-index: var(--z-hud);
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 4px;
+  border-radius: var(--radius-pill);
+  background: var(--surface-glass);
+  backdrop-filter: var(--blur-glass);
+  -webkit-backdrop-filter: var(--blur-glass);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-pill);
+}
+
+/* Modal Backdrop */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-modal);
+  background: rgba(20, 18, 15, 0.38);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+}
+
+.modal-backdrop.is-open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.modal-card {
+  width: min(540px, 100%);
+  max-height: min(86dvh, 680px);
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--radius-lg);
+  background: #fbf9f5;
+  border: 1px solid var(--border-subtle);
+  box-shadow: 0 28px 70px rgba(18, 16, 13, 0.28);
+  overflow: hidden;
+  transform: translateY(10px) scale(0.98);
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.modal-backdrop.is-open .modal-card {
+  transform: translateY(0) scale(1);
+}
+
+/* Toast notification */
+.toast-container {
+  position: fixed;
+  top: calc(72px + var(--safe-top));
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: var(--z-toast);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  pointer-events: none;
+}
+
+/* ======================================================
+   iPad Portrait / Tablet Compact (641px - 1024px)
+   ====================================================== */
+@media (max-width: 1024px) {
+  :root {
+    --inspector-w: 312px;
+  }
+  .specs-badge {
+    display: none;
+  }
+  .ai-dock {
+    width: min(460px, calc(100vw - 28px));
+  }
+  .inspector-open .ai-dock {
+    transform: translateX(-50%);
+    width: min(460px, calc(100vw - var(--inspector-w) - 42px));
+    left: calc((100vw - var(--inspector-w) - 14px) / 2);
+  }
+}
+
+/* ======================================================
+   iPhone / Mobile Responsive (< 640px)
+   Bottom-sheet design with unobstructed 3D canvas above
+   ====================================================== */
+@media (max-width: 640px) {
+  .top-bar {
+    top: calc(10px + var(--safe-top));
+    left: calc(10px + var(--safe-left));
+    right: calc(10px + var(--safe-right));
+    gap: 6px;
+  }
+  .brand-sub {
+    display: none;
+  }
+  .brand-pill {
+    padding: 5px 10px 5px 6px;
+    gap: 7px;
+  }
+  .brand-mark {
+    width: 24px;
+    height: 24px;
+  }
+  .brand-title {
+    font-size: 12.5px;
+  }
+  .top-actions {
+    gap: 4px;
+  }
+  .icon-group {
+    padding: 3px;
+  }
+  .save-trigger-btn {
+    width: 34px;
+    height: 34px;
+    padding: 0;
+  }
+  .hide-xs {
+    display: none;
+  }
+
+  /* Row 2 left: compact camera strip; Row 2 right: compact icon-only mood strip */
+  .camera-bar {
+    position: fixed;
+    top: calc(54px + var(--safe-top));
+    left: calc(10px + var(--safe-left));
+    padding: 3px;
+    gap: 1px;
+    z-index: var(--z-hud);
+  }
+
+  .mood-strip {
+    top: calc(54px + var(--safe-top));
+    right: calc(10px + var(--safe-right));
+    bottom: auto;
+    left: auto;
+    padding: 3px;
+    gap: 1px;
+  }
+
+  .specs-badge {
+    display: none;
+  }
+
+  /* Hide desktop floating AI dock on phone (integrated directly in bottom sheet AI tab + quick button) */
+  .ai-dock {
+    display: none;
+  }
+
+  /* Bottom sheet drawer */
+  .inspector {
+    top: auto;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: 100%;
+    height: 52dvh;
+    max-height: 84dvh;
+    border-radius: 22px 22px 0 0;
+    border-bottom: none;
+    padding-bottom: var(--safe-bottom);
+    transform: translateY(0);
+    transition: height 0.3s cubic-bezier(0.22, 1, 0.36, 1), transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
+  }
+
+  .inspector.sheet-peek {
+    height: 98px;
+  }
+  .inspector.sheet-half {
+    height: 46dvh;
+  }
+  .inspector.sheet-full {
+    height: 82dvh;
+  }
+  .inspector.is-collapsed {
+    transform: translateY(105%);
+    opacity: 0;
+  }
+
+  .sheet-handle-bar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px 16px 4px;
+    cursor: grab;
+    flex-shrink: 0;
+    touch-action: none;
+  }
+
+  .sheet-handle {
+    width: 40px;
+    height: 4px;
+    border-radius: 99px;
+    background: rgba(28, 27, 25, 0.22);
+  }
+
+  .inspector-body {
+    padding: 12px 14px 20px;
+  }
+}
